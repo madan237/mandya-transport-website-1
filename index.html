@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mandya Public Transport</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.3.3/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+  <header class="bg-blue-600 text-white p-4 text-center text-2xl font-bold">
+    Mandya Public Transport
+  </header>
+
+  <section class="p-4">
+    <h2 class="text-xl mb-2 font-semibold">Live Bus Tracking</h2>
+    <div id="map" class="h-96 w-full rounded shadow-lg"></div>
+  </section>
+
+  <section class="p-4">
+    <h2 class="text-xl mb-2 font-semibold">Route Planner</h2>
+    <form id="routeForm" class="flex flex-col sm:flex-row gap-2">
+      <input type="text" placeholder="Start Point" id="start" class="p-2 border rounded flex-1">
+      <input type="text" placeholder="End Point" id="end" class="p-2 border rounded flex-1">
+      <button type="submit" class="bg-blue-600 text-white p-2 rounded">Get Route</button>
+    </form>
+    <div id="routeResult" class="mt-2 p-2 bg-white rounded shadow"></div>
+  </section>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="js/script.js"></script>
+  // Create the map
+const map = L.map('map').setView([12.5213, 76.8976], 13); // Mandya coordinates
+
+// Load map tiles
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors'
+}).addTo(map);
+
+// Add example buses (markers)
+const buses = [
+  { lat: 12.5220, lng: 76.8980, bus: "Bus 1" },
+  { lat: 12.5195, lng: 76.8950, bus: "Bus 2" }
+];
+
+buses.forEach(bus => {
+  L.marker([bus.lat, bus.lng]).addTo(map)
+    .bindPopup(bus.bus);
+});
+
+// Route Planner demo
+document.getElementById('routeForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const start = document.getElementById('start').value;
+  const end = document.getElementById('end').value;
+  document.getElementById('routeResult').innerHTML = 
+      `Route from <b>${start}</b> to <b>${end}</b> will be shown here.`;
+});
+
+</body>
+</html>
+/* Add any custom styles here */
+body {
+    font-family: 'Segoe UI', sans-serif;
+}
+
+#map {
+    border: 2px solid #3b82f6;
+}
